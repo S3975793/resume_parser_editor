@@ -21,6 +21,7 @@ import {
 import { PDFUpload } from "@/components/upload/pdf-upload";
 import { CVEditor } from "@/components/editor/cv-editor";
 import { CVReview } from "@/components/editor/cv-review";
+import { PDFExport } from "@/components/export/pdf-export";
 import { SaveStatus } from "@/components/ui/save-status";
 
 import { useCVStorage } from "@/hooks/use-cv-storage";
@@ -318,11 +319,10 @@ export default function Home() {
                                     </div>
 
                                     <p className="text-sm leading-relaxed text-muted">
-                                        You have successfully reviewed and
-                                        confirmed your CV. PDF export will be
-                                        available in the next implementation
-                                        phase.
+                                        Your CV has been reviewed and confirmed. Download your updated PDF below.
                                     </p>
+
+                                    <PDFExport cv={cv} />
 
                                     <CVReview cv={cv} />
 
@@ -364,3 +364,6 @@ export default function Home() {
         </div>
     );
 }
+
+
+
