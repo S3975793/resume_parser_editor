@@ -6,7 +6,7 @@
     --surface: #ffffff;
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
-    --muted: #64748b;
+    --muted: #475569;
     --border: #e2e8f0;
     --success: #15803d;
     --danger: #b91c1c;
@@ -60,3 +60,4 @@ button:disabled {
     background: #dbeafe;
     color: #1e3a8a;
 }
+

@@ -23,7 +23,7 @@ function fieldClassName(error?: string) {
     return `w-full min-w-0 rounded-lg border bg-surface px-3 py-3 text-sm text-foreground placeholder:text-muted ${
         error
             ? "border-danger"
-            : "border-slate-300 hover:border-slate-400"
+            : "border-muted hover:border-foreground"
     }`;
 }
 
@@ -122,3 +122,4 @@ export function TextAreaField({
         </div>
     );
 }
+
