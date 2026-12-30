@@ -5,6 +5,7 @@ import {
     extractPDFText,
     PDFExtractionError,
 } from "@/lib/pdf/extract-text";
+import { validatePDF } from "@/lib/pdf/validate-pdf";
 
 async function loadFixture(filename: string): Promise<File> {
     const path = resolve(
@@ -76,5 +77,33 @@ describe("extractPDFText", () => {
 
         await expect(extractPDFText(file))
             .rejects.toBeInstanceOf(PDFExtractionError);
+    });
+});
+
+describe("PDF without readable text", () => {
+    it("rejects a valid PDF containing no readable text", async () => {
+        const { createElement } = await import("react");
+
+        const { Document, Page, renderToBuffer } =
+            await import("@react-pdf/renderer");
+
+        const document = createElement(
+            Document,
+            null,
+            createElement(Page, { size: "A4" })
+        );
+
+        const buffer = await renderToBuffer(document);
+
+        const file = new File(
+            [new Uint8Array(buffer)],
+            "blank.pdf",
+            { type: "application/pdf" }
+        );
+
+        await validatePDF(file);
+
+        await expect(extractPDFText(file))
+            .rejects.toThrow(/no readable text|scanned/i);
     });
 });
